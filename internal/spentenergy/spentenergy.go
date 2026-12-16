@@ -10,8 +10,8 @@ package spentenergy
 // поэтому они должны быть *экспортируемыми*.
 
 import (
-	"time"
 	"fmt"
+	"time"
 )
 
 // Основные константы, необходимые для расчетов.
@@ -24,17 +24,17 @@ const (
 
 // Функция проверяет входные параметры для расчёта калорий.
 func validate(steps int, weight, height float64, duration time.Duration) error {
-    switch {
-    case steps <= 0:
-        return fmt.Errorf("количество шагов должно быть больше нуля, получено %d", steps)
-    case weight <= 0:
-        return fmt.Errorf("вес должен быть больше нуля, получено %.2f", weight)
-    case height <= 0:
-        return fmt.Errorf("рост должен быть больше нуля, получено %.2f", height)
-    case duration <= 0:
-        return fmt.Errorf("продолжительность должна быть больше нуля, получено %v", duration)
-    }
-    return nil
+	switch {
+	case steps <= 0:
+		return fmt.Errorf("количество шагов должно быть больше нуля, получено %d", steps)
+	case weight <= 0:
+		return fmt.Errorf("вес должен быть больше нуля, получено %.2f", weight)
+	case height <= 0:
+		return fmt.Errorf("рост должен быть больше нуля, получено %.2f", height)
+	case duration <= 0:
+		return fmt.Errorf("продолжительность должна быть больше нуля, получено %v", duration)
+	}
+	return nil
 }
 
 // Функция возвращает количество калорий, потраченных при ходьбе.
@@ -44,7 +44,7 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 	}
 
 	speed := MeanSpeed(steps, height, duration)
-	calories := ( weight * speed * duration.Minutes() ) / minInH
+	calories := (weight * speed * duration.Minutes()) / minInH
 
 	return calories * walkingCaloriesCoefficient, nil
 }
@@ -56,7 +56,7 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 	}
 
 	speed := MeanSpeed(steps, height, duration)
-	calories := ( weight * speed * duration.Minutes() ) / minInH
+	calories := (weight * speed * duration.Minutes()) / minInH
 
 	return calories, nil
 }
@@ -70,7 +70,7 @@ func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
 	return Distance(steps, height) / duration.Hours()
 }
 
-// Функция принимает количество шагов и рост пользователя в метрах, 
+// Функция принимает количество шагов и рост пользователя в метрах,
 // а возвращает дистанцию в километрах.
 func Distance(steps int, height float64) float64 {
 	stepLength := height * stepLengthCoefficient

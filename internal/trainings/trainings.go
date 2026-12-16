@@ -13,10 +13,10 @@ package trainings
 
 import (
 	"fmt"
-	"time"
-	"strings"
 	"strconv"
-	
+	"strings"
+	"time"
+
 	"github.com/Yandex-Practicum/tracker/internal/personaldata"
 	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
 )

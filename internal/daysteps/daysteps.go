@@ -14,9 +14,9 @@ package daysteps
 
 import (
 	"fmt"
-	"time"
-	"strings"
 	"strconv"
+	"strings"
+	"time"
 
 	"github.com/Yandex-Practicum/tracker/internal/personaldata"
 	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
@@ -28,7 +28,7 @@ type DaySteps struct {
 	personaldata.Personal
 }
 
-// Метод парсит строку с данными формата "678,0h50m" 
+// Метод парсит строку с данными формата "678,0h50m"
 // и записывает данные в соответствующие поля структуры DaySteps.
 func (ds *DaySteps) Parse(datastring string) (err error) {
 	parts := strings.Split(datastring, ",")
@@ -59,7 +59,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 }
 
 // Метод формирует и возвращает строку с данными о прогулке.
-// Метод ничего не принимает, так как все данные содержатся в структуре DaySteps. 
+// Метод ничего не принимает, так как все данные содержатся в структуре DaySteps.
 func (ds DaySteps) ActionInfo() (string, error) {
 	distance := spentenergy.Distance(ds.Steps, ds.Height)
 
