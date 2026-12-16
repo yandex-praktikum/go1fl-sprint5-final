@@ -10,10 +10,31 @@ package actioninfo
 // Функция будет принимать значение интерфейсного типа
 // и вызывать нужные методы для конкретной структуры.
 
+import (
+	"fmt"
+	"log"
+)
+
 type DataParser interface {
-	// TODO: добавить методы
+	Parse(datastring string) error
+	ActionInfo() (string, error)
 }
 
+// Функция принимает слайс строк с данными о тренировках или прогулках
+// и выводит информацию об активности.
 func Info(dataset []string, dp DataParser) {
-	// TODO: реализовать функцию
+	for _, data := range dataset {
+		if err := dp.Parse(data); err != nil {
+			log.Printf("ошибка разбора строки %q: %v", data, err)
+			continue
+		}
+
+		info, err := dp.ActionInfo()
+		if err != nil {
+			log.Printf("ошибка формирования информации для %q: %v", data, err)
+			continue
+		}
+
+		fmt.Println(info)
+	}
 }
