@@ -22,7 +22,6 @@ const (
 	walkingCaloriesCoefficient = 0.5  // коэффициент для расчета калорий при ходьбе.
 )
 
-
 // Функция проверяет входные параметры для расчёта калорий.
 func validate(steps int, weight, height float64, duration time.Duration) error {
     switch {

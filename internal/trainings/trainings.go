@@ -11,14 +11,29 @@ package trainings
 // второй — формировать строку с информацией о тренировке.
 // Методы в пакетах trainings и daysteps будут иметь одинаковые имена.
 
+import (
+	"fmt"
+	"time"
+	
+	"github.com/Yandex-Practicum/tracker/internal/personaldata"
+	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
+)
+
 type Training struct {
-	// TODO: добавить поля
+	Steps        int
+	TrainingType string
+	Duration     time.Duration
+	personaldata.Personal
 }
 
+// Метод парсит строку с данными формата "3456,Ходьба,3h00m"
+// и записывает данные в соответствующие поля структуры Training.
 func (t *Training) Parse(datastring string) (err error) {
-	// TODO: реализовать функцию
+
 }
 
+// Метод формирует и возвращает строку с данными о тренировке,
+// исходя из того, какой тип тренировки был передан.
 func (t Training) ActionInfo() (string, error) {
-	// TODO: реализовать функцию
+
 }
