@@ -41,5 +41,5 @@ go test -v ./...
 go test -cover ./...
 go test -v ./internal/trainings
 go test -v ./internal/trainings -run 'TestSpentCaloriesSuite/TestParseTraining'
-
+go test -v ./internal/daysteps -run 'TestDayStepsSuite/TestParsePackage'
 ```
