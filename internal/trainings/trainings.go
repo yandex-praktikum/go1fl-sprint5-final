@@ -35,6 +35,12 @@ func (t *Training) Parse(datastring string) (err error) {
 	if len(parts) != 3 {
 		return fmt.Errorf("неверный формат данных тренировки: %q", datastring)
 	}
+	// Также проверим, если поля пустые - это изначально неверный формат входных данных
+	for _, p := range parts {
+		if strings.TrimSpace(p) == "" {
+			return fmt.Errorf("неверный формат данных тренировки: %q", datastring)
+		}
+	}
 
 	steps, err := strconv.Atoi(parts[0])
 	if err != nil {
