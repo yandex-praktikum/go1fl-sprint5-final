@@ -1,6 +1,7 @@
 package spentenergy
 
 import (
+	"fmt"
 	"time"
 )
 
@@ -13,17 +14,56 @@ const (
 )
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
+	if err := validate(steps, weight, height, duration); err != nil {
+		return 0, err
+	}
+
+	meanSpeed := MeanSpeed(steps, height, duration)
+	durationInMinutes := duration.Minutes()
+	calories := weight * meanSpeed * durationInMinutes / minInH
+
+	return calories * walkingCaloriesCoefficient, nil
 }
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
+	if err := validate(steps, weight, height, duration); err != nil {
+		return 0, err
+	}
+
+	meanSpeed := MeanSpeed(steps, height, duration)
+	durationInMinutes := duration.Minutes()
+	calories := weight * meanSpeed * durationInMinutes / minInH
+
+	return calories, nil
 }
 
 func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
-	// TODO: реализовать функцию
+	if steps < 0 || duration <= 0 {
+		return 0
+	}
+
+	distance := Distance(steps, height)
+
+	return distance / duration.Hours()
 }
 
 func Distance(steps int, height float64) float64 {
-	// TODO: реализовать функцию
+	stepLength := height * stepLengthCoefficient
+
+	return float64(steps) * stepLength / mInKm
+}
+
+func validate(steps int, weight, height float64, duration time.Duration) error {
+	switch {
+	case steps <= 0:
+		return fmt.Errorf("некорректное количество шагов: %d", steps)
+	case weight <= 0:
+		return fmt.Errorf("некорректный вес: %.2f", weight)
+	case height <= 0:
+		return fmt.Errorf("некорректный рост: %.2f", height)
+	case duration <= 0:
+		return fmt.Errorf("некорректная длительность: %s", duration)
+	default:
+		return nil
+	}
 }
